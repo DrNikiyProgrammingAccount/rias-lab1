@@ -15,3 +15,8 @@ dbt/logs/
 .vscode/
 .DS_Store
 Thumbs.db
+
+terraform.exe
+terraform/*.exe
+gcp-key.json
+local-providers/
