@@ -1,0 +1,4 @@
+﻿kafka-python==2.0.2
+google-cloud-bigquery==3.13.0
+redis==5.0.1
+apache-airflow-providers-redis==3.4.0

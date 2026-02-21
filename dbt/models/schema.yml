@@ -1,0 +1,53 @@
+﻿version: 2
+
+sources:
+  - name: raw
+    database: your-gcp-project-id
+    schema: raw
+    description: "Raw data sources"
+    tables:
+      - name: clicks
+        description: "User click events"
+        columns:
+          - name: product_id
+            tests:
+              - not_null
+          - name: timestamp
+            tests:
+              - not_null
+      - name: orders
+        description: "Historical orders"
+        columns:
+          - name: order_id
+            tests:
+              - unique
+              - not_null
+          - name: product_id
+            tests:
+              - not_null
+
+models:
+  - name: popular_products
+    description: "Click aggregation per product (last hour)"
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - unique
+      - name: click_count
+
+  - name: orders_facts
+    description: "Order aggregation per product"
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - unique
+      - name: total_orders
+      - name: avg_price
+
+  - name: top_products
+    description: "Final mart: top-10 products by score"
+    columns:
+      - name: product_id
+      - name: score

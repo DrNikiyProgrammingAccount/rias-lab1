@@ -1,0 +1,6 @@
+﻿kafka-python==2.0.2
+redis==5.0.1
+google-cloud-bigquery>=3.20.0
+faust-streaming==0.11.3
+protobuf>=6.0,<7.0
+click>=8.1.0,<9.0

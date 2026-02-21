@@ -1,0 +1,12 @@
+﻿recommendations:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: your-gcp-project-id
+      dataset: dwh
+      threads: 4
+      timeout_seconds: 300
+      keyfile: /path/to/keyfile.json
+      location: EU
